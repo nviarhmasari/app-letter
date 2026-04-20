@@ -24,10 +24,10 @@
    <br>
    <div>
       <p>Scan QR Code Untuk Verifikasi Dokumen</p>
-      <img src="data:image/png;base64,{{ base64_encode(
-   QrCode::format('png')
-   ->size(200)
-   ->generate(route('sick-letter.print',$data->id))
+      <img src="data:image/svg+xml;base64,{{ base64_encode(
+   QrCode::format('svg')
+   ->size(150)
+   ->errorCorrection('H')->generate(route('sick-letter.print',$data->id))
    ) }}">
    </div>
 </body>
